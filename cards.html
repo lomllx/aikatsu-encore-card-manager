@@ -14,15 +14,15 @@
 .back-to-top{position:fixed;right:18px;bottom:24px;z-index:999;width:46px;height:46px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(65,48,83,.88);color:#fff;font-size:25px;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}
 .back-to-top.visible{opacity:1;visibility:visible;pointer-events:auto}
 .sale-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:14px 0}
-.sale-add-button,.sale-delete-button,.sale-cancel-button,.sale-save-button{border:1px solid #b79db9;border-radius:999px;padding:9px 15px;background:#fff8fc;color:#6f5575;cursor:pointer;font:inherit}
-.sale-add-button,.sale-save-button{font-weight:700}
+.sale-add-button,.sale-delete-button,.sale-cancel-button,.sale-save-button,.multi-add-button,.multi-remove-button{border:1px solid #b79db9;border-radius:999px;padding:9px 15px;background:#fff8fc;color:#6f5575;cursor:pointer;font:inherit}
+.sale-add-button,.sale-save-button,.multi-add-button{font-weight:700}
 .sale-panel{margin:16px 0 28px}
 .sale-summary{margin:8px 0 16px;color:#8d6b91;font-weight:700;line-height:1.8}
 .sale-batch{padding:14px;margin:12px 0;border:1px solid #eaddea;border-radius:14px;background:#fff}
 .sale-batch-title{font-weight:700;color:#6f5575}
 .sale-batch-items{margin:10px 0;padding-left:20px;line-height:1.8}
 .sale-batch-actions{display:flex;gap:8px;margin-top:10px}
-.sale-delete-button{color:#9b4f65;border-color:#d9aab8;background:#fff8fa}
+.sale-delete-button,.multi-remove-button{color:#9b4f65;border-color:#d9aab8;background:#fff8fa}
 .sale-empty{text-align:center;padding:24px 10px;color:#8b7c8d}
 .sale-note{margin:8px 0;font-size:.82rem;color:#887b89;line-height:1.6}
 .sale-modal-overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(30,20,35,.55)}
@@ -44,6 +44,16 @@
 .acquired-label{font-size:.75rem;color:#8d6b91}
 .status-button[data-status="sold"]{white-space:nowrap}
 .sale-type-label{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#f3eaf4;color:#806486;font-size:.75rem}
+.multi-card-list{margin:12px 0;padding:10px;border-radius:10px;background:#f8f1f8}
+.multi-card-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eaddea}
+.multi-card-item:last-child{border-bottom:0}
+.multi-card-name{flex:1;min-width:0;font-size:.86rem;line-height:1.5}
+.multi-card-quantity{font-weight:700;white-space:nowrap;color:#6f5575}
+.multi-add-area{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:end}
+.multi-add-area .sale-form-row{margin:6px 0}
+.multi-add-button{width:100%;min-height:42px;padding:8px}
+.multi-remove-button{padding:5px 10px;font-size:.8rem;white-space:nowrap}
+.multi-empty{padding:12px 4px;text-align:center;color:#887b89;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -102,6 +112,7 @@
 <div class="sale-actions">
 <button type="button" id="addBulkSaleButton" class="sale-add-button">＋ まとめて買取を記録</button>
 <button type="button" id="addIndividualSaleButton" class="sale-add-button">＋ 個別買取を記録</button>
+<button type="button" id="addMultiSaleButton" class="sale-add-button">＋ 複数カード買取を記録</button>
 </div>
 <p id="saleSummary" class="sale-summary"></p>
 <div id="saleList"></div>
@@ -505,8 +516,11 @@ const name=card?`${card.id} ${card.name||""}`:item.cardId;
 return `<li>${escapeHTML(name)}：${Number(item.count)||0}枚</li>`;
 }).join("");
 
-const typeText=batch.type==="individual"?"個別買取":"まとめ買取";
-const unitText=batch.unitPrice!==undefined&&batch.unitPrice!==""?
+const typeText=
+batch.type==="individual"?"個別買取":
+batch.type==="multi"?"複数カード買取":"まとめ買取";
+
+const unitText=batch.unitPrice!==undefined&&batch.unitPrice!==""&&batch.unitPrice!==null?
 `<div>1枚あたり：${Number(batch.unitPrice).toLocaleString("ja-JP")}円</div>`:"";
 const memoText=batch.memo?
 `<div>メモ：${escapeHTML(batch.memo)}</div>`:"";
@@ -830,6 +844,234 @@ if(addSaleRecord(record))close();
 });
 }
 
+/* 複数カード買取 */
+function openMultiSaleModal(){
+const {modal,box,close}=createSaleModal("複数カード買取を記録");
+
+/* この取引に追加したカード */
+let selectedItems=[];
+
+const availableCards=cards.filter(card=>getCount(card)>0);
+
+if(!availableCards.length){
+box.innerHTML+=`
+<p>売却できるカードがないよ。先に獲得枚数を登録してね。</p>
+<div class="sale-modal-buttons">
+<button type="button" class="sale-cancel-button">閉じる</button>
+</div>`;
+box.querySelector(".sale-cancel-button").addEventListener("click",close);
+return;
+}
+
+box.innerHTML+=`
+<div class="sale-form-row">
+<label for="multiSaleDate">買取日</label>
+<input id="multiSaleDate" type="date" value="${getToday()}" required>
+</div>
+
+<p class="sale-note">
+売却するカードを1種類ずつ追加してね。レアリティが違うカードも一緒に記録できるよ。
+</p>
+
+<div class="multi-add-area">
+<div class="sale-form-row">
+<label for="multiCardSelect">カードを選択</label>
+<select id="multiCardSelect">
+${availableCards.map(card=>
+`<option value="${escapeHTML(card.id)}">${escapeHTML(card.id)} ${escapeHTML(card.name||"")}（手元 ${getCount(card)}枚）</option>`
+).join("")}
+</select>
+</div>
+<div class="sale-form-row">
+<label for="multiCardQuantity">枚数</label>
+<input id="multiCardQuantity" type="number" min="1" step="1" value="1">
+</div>
+</div>
+
+<p class="sale-note" id="multiAvailableText"></p>
+<button type="button" class="multi-add-button" id="multiAddCard">＋ このカードを追加</button>
+
+<div class="sale-form-row">
+<label>売却するカード一覧</label>
+<div id="multiSelectedList" class="multi-card-list">
+<p class="multi-empty">まだカードが追加されていないよ。</p>
+</div>
+</div>
+
+<div class="sale-total" id="multiQuantityTotal">
+売却枚数：0枚
+</div>
+
+<div class="sale-form-row">
+<label for="multiTotalPrice">合計買取金額（円）</label>
+<input id="multiTotalPrice" type="number" min="0" step="1" placeholder="例：1200">
+</div>
+
+<div class="sale-form-row">
+<label for="multiProfit">実際の利益（円）</label>
+<input id="multiProfit" type="number" min="0" step="1" placeholder="空欄なら合計買取金額と同額">
+</div>
+
+<div class="sale-form-row">
+<label for="multiMemo">メモ</label>
+<textarea id="multiMemo" placeholder="例：R・N・PRをまとめて買取"></textarea>
+</div>
+
+<p class="sale-note">
+この記録では、複数カード全体の合計買取金額と利益を入力するよ。カードごとの単価入力は不要だよ。
+</p>
+
+<div class="sale-modal-buttons">
+<button type="button" class="sale-cancel-button">キャンセル</button>
+<button type="button" class="sale-save-button" id="multiSave" disabled>買取を記録</button>
+</div>`;
+
+const cardSelect=box.querySelector("#multiCardSelect");
+const quantityInput=box.querySelector("#multiCardQuantity");
+const availableText=box.querySelector("#multiAvailableText");
+const selectedList=box.querySelector("#multiSelectedList");
+const totalDisplay=box.querySelector("#multiQuantityTotal");
+const saveButton=box.querySelector("#multiSave");
+
+function getSelectedCount(cardId){
+const item=selectedItems.find(item=>String(item.cardId)===String(cardId));
+return item?item.count:0;
+}
+
+function updateAvailableText(){
+const card=getCardById(cardSelect.value);
+if(!card){
+availableText.textContent="";
+return;
+}
+const available=getCount(card);
+const alreadySelected=getSelectedCount(card.id);
+const remaining=Math.max(0,available-alreadySelected);
+availableText.textContent=`手元：${available}枚 ／ この取引に追加済み：${alreadySelected}枚 ／ 追加できる枚数：${remaining}枚`;
+quantityInput.max=remaining;
+if(Number(quantityInput.value)>remaining)quantityInput.value=remaining||1;
+}
+
+function renderSelectedItems(){
+selectedList.innerHTML="";
+
+if(!selectedItems.length){
+selectedList.innerHTML='<p class="multi-empty">まだカードが追加されていないよ。</p>';
+}else{
+selectedItems.forEach(item=>{
+const card=getCardById(item.cardId);
+const name=card?`${card.id} ${card.name||""}`:item.cardId;
+const row=document.createElement("div");
+row.className="multi-card-item";
+row.innerHTML=`
+<span class="multi-card-name">${escapeHTML(name)}</span>
+<span class="multi-card-quantity">${item.count}枚</span>
+<button type="button" class="multi-remove-button">削除</button>`;
+row.querySelector(".multi-remove-button").addEventListener("click",()=>{
+selectedItems=selectedItems.filter(entry=>String(entry.cardId)!==String(item.cardId));
+renderSelectedItems();
+updateAvailableText();
+});
+selectedList.appendChild(row);
+});
+}
+
+const totalQuantity=selectedItems.reduce((sum,item)=>sum+item.count,0);
+totalDisplay.textContent=`売却枚数：${totalQuantity}枚`;
+saveButton.disabled=selectedItems.length===0;
+}
+
+cardSelect.addEventListener("change",()=>{
+quantityInput.value=1;
+updateAvailableText();
+});
+
+quantityInput.addEventListener("input",updateAvailableText);
+
+box.querySelector("#multiAddCard").addEventListener("click",()=>{
+const card=getCardById(cardSelect.value);
+const quantity=Number(quantityInput.value);
+
+if(!card||!Number.isInteger(quantity)||quantity<1){
+alert("カードと枚数を確認してね。");
+return;
+}
+
+const available=getCount(card);
+const alreadySelected=getSelectedCount(card.id);
+const remaining=available-alreadySelected;
+
+if(quantity>remaining){
+alert(`このカードはあと${remaining}枚まで追加できるよ。`);
+return;
+}
+
+const existing=selectedItems.find(item=>String(item.cardId)===String(card.id));
+if(existing){
+existing.count+=quantity;
+}else{
+selectedItems.push({
+cardId:String(card.id),
+count:quantity
+});
+}
+
+quantityInput.value=1;
+renderSelectedItems();
+updateAvailableText();
+});
+
+box.querySelector(".sale-cancel-button").addEventListener("click",close);
+
+box.querySelector("#multiSave").addEventListener("click",()=>{
+const date=box.querySelector("#multiSaleDate").value;
+const totalText=box.querySelector("#multiTotalPrice").value;
+const price=Number(totalText);
+const profitText=box.querySelector("#multiProfit").value;
+const profit=profitText===""?price:Number(profitText);
+const memo=box.querySelector("#multiMemo").value.trim();
+
+const totalQuantity=selectedItems.reduce((sum,item)=>sum+item.count,0);
+
+/* 保存直前にも手元の枚数をチェック */
+const hasInvalidQuantity=selectedItems.some(item=>{
+const card=getCardById(item.cardId);
+return !card||!Number.isInteger(item.count)||item.count<1||item.count>getCount(card);
+});
+
+if(!date||!selectedItems.length||totalQuantity<1||
+totalText===""||!Number.isFinite(price)||price<0||
+!Number.isFinite(profit)||profit<0||hasInvalidQuantity){
+alert("入力内容を確認してね。カードの枚数が手元の枚数を超えていないかも確認してね。");
+return;
+}
+
+const detail=selectedItems.map(item=>{
+const card=getCardById(item.cardId);
+return `${card?card.id:""} ${card?card.name||"":""}：${item.count}枚`;
+}).join("\n");
+
+if(!confirm(
+`以下の内容で1件の買取記録を作成するよ。\n\n${detail}\n\n合計：${totalQuantity}枚\n買取金額：${price}円\n実際の利益：${profit}円\n\nよろしい？`
+))return;
+
+const record={
+id:makeSaleId(),
+date,
+type:"multi",
+items:selectedItems.map(item=>({...item})),
+price,
+profit,
+memo
+};
+
+if(addSaleRecord(record))close();
+});
+
+updateAvailableText();
+renderSelectedItems();
+}
+
 function deleteSaleBatch(id){
 if(!confirm("この買取記録を削除する？\n売却済み枚数が取り消され、手元の枚数に戻るよ。"))return;
 const old=sales;
@@ -922,6 +1164,7 @@ renderCards();
 
 $("addBulkSaleButton").addEventListener("click",openBulkSaleModal);
 $("addIndividualSaleButton").addEventListener("click",openIndividualSaleModal);
+$("addMultiSaleButton").addEventListener("click",openMultiSaleModal);
 
 const searchArea=document.querySelector(".search-box");
 if("IntersectionObserver"in window){
