@@ -2413,266 +2413,219 @@ body:not(:has(#seasonTitle)):has(#collectionStatus) .modal-acquisition-text {
 /* =========================================================
    完了
    ========================================================= */
-
 /* =========================================================
    🌹 第2弾
-   ローズボンボン × スパイシーアゲハ
+   BLACK × WINE RED × ANTIQUE GOLD
    ========================================================= */
 
 body:has(#seasonTitle).season-two {
   background:
-    radial-gradient(circle at 10% 10%, rgba(217,75,145,0.13), transparent 30%),
-    radial-gradient(circle at 90% 25%, rgba(182,155,203,0.18), transparent 30%),
-    linear-gradient(180deg, #fff9fc, #f8f0f5);
-  color: #302431;
+    radial-gradient(
+      circle at 10% 5%,
+      rgba(130, 35, 65, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 90% 30%,
+      rgba(190, 105, 130, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #171116 0%, #24151e 55%, #171116 100%);
+  color: #f1e5e9;
 }
+
+/* ヘッダー */
 
 body:has(#seasonTitle).season-two .header {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(197,164,106,0.20), transparent 45%),
-    linear-gradient(135deg, #fff9fc, #f4e5ed 55%, #e9d9e9);
-  border-bottom: 1px solid #c5a46a;
-}
-
-body:has(#seasonTitle).season-two .header::before {
-  content: "♠  ✦  ROSE BONBON  ✦  ♠";
-  display: block;
-  margin-bottom: 10px;
-  color: #70234f;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-body:has(#seasonTitle).season-two .header h1 {
-  color: #302431;
-  text-shadow: 0 1px 0 #fff;
-}
-
-body:has(#seasonTitle).season-two .header p {
-  color: #70234f;
-}
-
-body:has(#seasonTitle).season-two .cards-page {
-  position: relative;
-}
-
-body:has(#seasonTitle).season-two .back-link {
-  color: #70234f;
+  background: linear-gradient(135deg, #21131b, #3a1727);
+  color: #f7eaf0;
+  border-bottom: 1px solid rgba(190, 151, 105, 0.55);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
 }
 
 body:has(#seasonTitle).season-two .season-header {
-  padding: 17px 15px;
-  border: 1px solid #c5a46a;
-  border-radius: 15px;
-  background:
-    linear-gradient(135deg, #fff9fc, #f5e8f0 55%, #eee5f2);
-  box-shadow: 0 5px 16px rgba(112,35,79,0.10);
-  text-align: center;
-}
-
-body:has(#seasonTitle).season-two .season-header::before {
-  content: "❀  ♠  ❀";
-  display: block;
-  margin-bottom: 5px;
-  color: #d94b91;
-  font-size: 14px;
-  letter-spacing: 7px;
+  color: #f5e8ed;
 }
 
 body:has(#seasonTitle).season-two .season-header h2 {
-  margin: 0;
-  color: #70234f;
-  font-size: 20px;
-  letter-spacing: 1px;
+  color: #e8bdca;
+  text-shadow: 0 2px 8px rgba(160, 55, 88, 0.35);
 }
 
-body:has(#seasonTitle).season-two .season-header p {
-  margin: 6px 0 0;
-  color: #302431;
-  font-weight: bold;
+/* 戻るリンク */
+
+body:has(#seasonTitle).season-two .back-link {
+  color: #d9b8c3;
 }
 
-body:has(#seasonTitle).season-two .search-box input {
-  border-color: #d9b7ca;
-  background: #fff;
-  color: #302431;
+body:has(#seasonTitle).season-two .back-link:hover {
+  color: #f2d5df;
 }
 
-body:has(#seasonTitle).season-two .search-box input::placeholder {
-  color: #b69bbf;
+/* 検索欄 */
+
+body:has(#seasonTitle).season-two .search-box {
+  background: #2b2028;
+  color: #f4e8ed;
+  border: 1px solid #76505f;
 }
 
-body:has(#seasonTitle).season-two .search-box input:focus {
-  border-color: #d94b91;
-  box-shadow: 0 0 0 3px rgba(217,75,145,0.13);
+body:has(#seasonTitle).season-two .search-box::placeholder {
+  color: #b69da7;
+}
+
+/* ステータスフィルター */
+
+body:has(#seasonTitle).season-two .status-filters {
+  background: #211820;
+  border: 1px solid #59404a;
 }
 
 body:has(#seasonTitle).season-two .status-button {
-  border-color: #d9c4d4;
-  background: #fff;
-  color: #70234f;
+  background: #30232c;
+  color: #ddcbd2;
+  border: 1px solid #604451;
 }
 
 body:has(#seasonTitle).season-two .status-button.active {
-  border-color: #70234f;
-  background: linear-gradient(135deg, #70234f, #302431);
-  color: #fff9fc;
+  background: linear-gradient(135deg, #762c46, #4b1c30);
+  color: #fff3f6;
+  border-color: #bd8d69;
 }
 
-body:has(#seasonTitle).season-two .filter-group label {
-  color: #70234f;
+/* 絞り込み */
+
+body:has(#seasonTitle).season-two .filters {
+  background: #211820;
+  border: 1px solid #59404a;
 }
 
-body:has(#seasonTitle).season-two .filter-group select {
-  border-color: #d9c4d4;
-  background: #fff;
-  color: #302431;
+body:has(#seasonTitle).season-two .filter-group {
+  color: #e7d5dc;
 }
 
-body:has(#seasonTitle).season-two .filter-group select:focus {
-  border-color: #d94b91;
+body:has(#seasonTitle).season-two .filters select,
+body:has(#seasonTitle).season-two .filters input {
+  background: #30232c;
+  color: #f4e8ed;
+  border: 1px solid #76505f;
 }
+
+/* カード一覧 */
 
 body:has(#seasonTitle).season-two .card {
-  border: 1px solid #d8bfd0;
-  background: linear-gradient(145deg, #fff, #fff9fc);
-  box-shadow: 0 4px 12px rgba(112,35,79,0.10);
+  background: linear-gradient(160deg, #34232d, #211820);
+  border: 1px solid rgba(190, 151, 105, 0.48);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
-body:has(#seasonTitle).season-two .card-image {
-  border: 1px solid #e7d5e2;
-  background: linear-gradient(145deg, #fff9fc, #f0e8f2);
+body:has(#seasonTitle).season-two .card-info {
+  color: #f0e2e7;
 }
 
 body:has(#seasonTitle).season-two .card-id {
-  color: #70234f;
+  color: #c9a5b2;
 }
 
 body:has(#seasonTitle).season-two .card-name {
-  color: #302431;
+  color: #fff0f4;
 }
 
 body:has(#seasonTitle).season-two .card-meta {
-  color: #8c6680;
+  color: #d1b8c2;
 }
 
 body:has(#seasonTitle).season-two .card-rarity {
-  color: #d94b91;
+  color: #e7c18c;
 }
 
 body:has(#seasonTitle).season-two .trade-label {
-  color: #70234f;
+  background: #713047;
+  color: #fff0f4;
+  border: 1px solid #bd8d69;
+}
+
+/* 所持枚数ボタン */
+
+body:has(#seasonTitle).season-two .count-control {
+  background: #211820;
+  border: 1px solid #604451;
 }
 
 body:has(#seasonTitle).season-two .count-button {
-  color: rgba(112,35,79,0.88);
-  text-shadow:
-    0 1px 1px rgba(255,255,255,0.98),
-    0 0 6px rgba(217,75,145,0.30);
-}
-
-body:has(#seasonTitle).season-two .count-button.plus {
-  color: #d94b91;
-}
-
-body:has(#seasonTitle).season-two .count-button.minus {
-  color: #70234f;
-}
-
-body:has(#seasonTitle).season-two .count-button.plus::before {
-  background: radial-gradient(
-    circle,
-    rgba(217,75,145,0.22),
-    rgba(217,75,145,0.08) 45%,
-    transparent 75%
-  );
-}
-
-body:has(#seasonTitle).season-two .count-button.minus::before {
-  background: radial-gradient(
-    circle,
-    rgba(182,155,203,0.30),
-    rgba(182,155,203,0.10) 45%,
-    transparent 75%
-  );
+  background: #4b2938;
+  color: #f8eaf0;
+  border: 1px solid #956274;
 }
 
 body:has(#seasonTitle).season-two .count {
-  color: #302431;
+  color: #f4dce5;
 }
 
-/* 第2弾モーダル */
+/* 読み込み・該当なし */
+
+body:has(#seasonTitle).season-two .loading,
+body:has(#seasonTitle).season-two .no-results {
+  color: #d9bdc8;
+}
+
+/* カード詳細モーダル */
 
 body:has(#seasonTitle).season-two .card-modal {
-  background: rgba(48,36,49,0.78);
+  background: rgba(12, 8, 12, 0.88);
 }
 
 body:has(#seasonTitle).season-two .card-modal-content {
-  border: 2px solid #c5a46a;
-  background: linear-gradient(145deg, #fff9fc, #f3e8f1);
-  box-shadow: 0 12px 40px rgba(48,36,49,0.35);
+  background: linear-gradient(160deg, #382630, #1d151c);
+  color: #f5e8ed;
+  border: 1px solid #bd8d69;
 }
 
 body:has(#seasonTitle).season-two .card-modal-close {
-  color: #70234f;
-}
-
-body:has(#seasonTitle).season-two .card-side-arrow {
-  color: #70234f;
-}
-
-body:has(#seasonTitle).season-two .card-side-button {
-  border-color: #d9b7ca;
-  color: #70234f;
-}
-
-body:has(#seasonTitle).season-two .card-side-button.active {
-  border-color: #70234f;
-  background: linear-gradient(135deg, #70234f, #302431);
-  color: #fff9fc;
+  color: #f4dce5;
 }
 
 body:has(#seasonTitle).season-two .modal-card-name {
-  color: #302431;
+  color: #f3d2dc;
 }
 
 body:has(#seasonTitle).season-two .modal-acquisition {
-  border: 1px solid #e6d4e0;
-  background: #fff9fc;
-  color: #302431;
+  background: #291c25;
+  border: 1px solid #76505f;
+  color: #f0e2e7;
 }
 
 body:has(#seasonTitle).season-two .modal-acquisition-title {
-  color: #70234f;
+  color: #e8bdca;
 }
 
 body:has(#seasonTitle).season-two .modal-acquisition-text {
-  color: #302431;
+  color: #e2cbd4;
 }
 
-/* 第2弾コレクション進捗 */
+body:has(#seasonTitle).season-two .card-side-button,
+body:has(#seasonTitle).season-two .card-side-arrow {
+  color: #f0d8e1;
+}
+
+/* コレクション進捗 */
 
 body:has(#seasonTitle).season-two .collection-progress {
-  border-color: rgba(112,35,79,0.18);
-  background: rgba(182,155,203,0.18);
-}
-
-body:has(#seasonTitle).season-two .collection-progress-bar {
-  background: linear-gradient(
-    90deg,
-    #d94b91,
-    #70234f,
-    #b69bcb,
-    #c5a46a
-  );
-  box-shadow: 0 0 7px rgba(217,75,145,0.25);
+  background: #291c25;
+  border: 1px solid #76505f;
+  color: #f0e2e7;
 }
 
 body:has(#seasonTitle).season-two .collection-progress-text {
-  color: #70234f;
+  color: #e8bdca;
+}
+
+body:has(#seasonTitle).season-two .collection-progress-track {
+  background: #49323e;
+}
+
+body:has(#seasonTitle).season-two .collection-progress-bar {
+  background: linear-gradient(90deg, #762c46, #bd8d69);
 }
 
 /* スマホ */
@@ -2680,269 +2633,5 @@ body:has(#seasonTitle).season-two .collection-progress-text {
 @media (max-width: 480px) {
   body:has(#seasonTitle).season-two .season-header h2 {
     font-size: 18px;
-  }
-}
-
-
-/* =========================================================
-   🌹 AIKATSU ENCORE HOME
-   BLACK × WINE RED × ROSE PINK × ANTIQUE GOLD
-   ========================================================= */
-
-body:has(.home) {
-  min-height: 100vh;
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(112, 35, 79, 0.25),
-      transparent 48%
-    ),
-    linear-gradient(
-      160deg,
-      #21191f 0%,
-      #171216 52%,
-      #24151e 100%
-    );
-  color: #f8edf1;
-}
-
-/* ヘッダー */
-
-body:has(.home) .header {
-  position: relative;
-  overflow: hidden;
-  padding: 36px 20px 30px;
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(197, 164, 106, 0.13),
-      transparent 45%
-    ),
-    linear-gradient(
-      145deg,
-      #21191f,
-      #4b1e32 55%,
-      #21151d
-    );
-  border-bottom: 1px solid rgba(197, 164, 106, 0.65);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-}
-
-body:has(.home) .header::before {
-  content: "✦  ROSE  ✦  GOTHIC  ✦";
-  display: block;
-  margin-bottom: 13px;
-  color: #c5a46a;
-  font-family: Georgia, serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-body:has(.home) .header::after {
-  content: "❀";
-  position: absolute;
-  right: 22px;
-  bottom: 12px;
-  color: #d85a87;
-  opacity: 0.25;
-  font-size: 38px;
-}
-
-body:has(.home) .header h1 {
-  color: #fff8fa;
-  font-family: Georgia, serif;
-  font-size: 21px;
-  letter-spacing: 3px;
-  text-shadow: 0 0 16px rgba(216, 90, 135, 0.25);
-}
-
-body:has(.home) .header p {
-  color: #d8a6b8;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-/* ホーム全体 */
-
-body:has(.home) .home {
-  width: min(100% - 30px, 560px);
-  margin: 0 auto;
-  padding: 26px 0 42px;
-}
-
-body:has(.home) .menu-section {
-  margin-bottom: 14px;
-}
-
-/* セクション見出し */
-
-body:has(.home) .section-title {
-  position: relative;
-  width: 100%;
-  min-height: 54px;
-  padding: 14px 17px;
-  border: 1px solid rgba(197, 164, 106, 0.58);
-  border-radius: 5px;
-  background:
-    linear-gradient(
-      110deg,
-      #70243f,
-      #421d2e 65%,
-      #281820
-    );
-  color: #fff7f8;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  text-align: left;
-  cursor: pointer;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,0.035),
-    0 5px 16px rgba(0,0,0,0.28);
-}
-
-body:has(.home) .section-title::before {
-  content: "✦";
-  margin-right: 9px;
-  color: #d8b978;
-}
-
-body:has(.home) #collectionArrow {
-  float: right;
-  color: #e2b6c6;
-  font-size: 12px;
-}
-
-/* コレクション一覧 */
-
-body:has(.home) .collection-list {
-  margin-top: 9px;
-  padding: 8px;
-  border: 1px solid rgba(197, 164, 106, 0.28);
-  background: rgba(12, 9, 12, 0.68);
-  box-shadow: inset 0 0 24px rgba(112, 35, 79, 0.12);
-}
-
-/* 弾ごとのリンク */
-
-body:has(.home) .season-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 49px;
-  margin-bottom: 7px;
-  padding: 11px 14px;
-  border: 1px solid rgba(197, 164, 106, 0.30);
-  border-radius: 3px;
-  background:
-    linear-gradient(
-      100deg,
-      rgba(75, 30, 50, 0.96),
-      rgba(34, 22, 29, 0.98)
-    );
-  color: #f8eaf0;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: inset 0 0 12px rgba(216, 90, 135, 0.04);
-}
-
-body:has(.home) .season-link::before {
-  content: "✧";
-  margin-right: 9px;
-  color: #d8b978;
-  font-size: 12px;
-}
-
-body:has(.home) .season-link span:first-child {
-  flex: 1;
-}
-
-body:has(.home) .season-link span:last-child {
-  color: #e5b4c7;
-}
-
-body:has(.home) .season-link:active {
-  background: #70243f;
-  transform: scale(0.985);
-}
-
-/* プロモーションリンク */
-
-body:has(.home) .promotion-link {
-  border-color: rgba(197, 164, 106, 0.55);
-}
-
-/* その他のメニュー */
-
-body:has(.home) .menu-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  padding: 12px 17px;
-  border: 1px solid rgba(197, 164, 106, 0.42);
-  border-radius: 5px;
-  background:
-    linear-gradient(
-      135deg,
-      #38202c,
-      #21171e 75%
-    );
-  color: #fff5f7;
-  text-decoration: none;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.23);
-}
-
-body:has(.home) .menu-link strong {
-  display: block;
-  color: #fff5f7;
-  font-size: 14px;
-  letter-spacing: 0.8px;
-}
-
-body:has(.home) .menu-link small {
-  display: block;
-  margin-top: 4px;
-  color: #c99aaa;
-  font-size: 10px;
-}
-
-body:has(.home) .menu-link > span:last-child {
-  color: #d8b978;
-  font-size: 23px;
-}
-
-body:has(.home) .menu-link:active {
-  transform: scale(0.985);
-  background: #54243a;
-}
-
-/* フッター */
-
-body:has(.home) footer p {
-  color: #b58b9b;
-  letter-spacing: 3px;
-}
-
-/* スマホ */
-
-@media (max-width: 480px) {
-  body:has(.home) .home {
-    width: min(100% - 24px, 560px);
-    padding-top: 22px;
-  }
-
-  body:has(.home) .header {
-    padding: 32px 16px 27px;
-  }
-
-  body:has(.home) .section-title {
-    min-height: 51px;
-    font-size: 13px;
-  }
-
-  body:has(.home) .menu-link {
-    min-height: 60px;
   }
 }
