@@ -125,6 +125,10 @@
 <script>
 const params=new URLSearchParams(location.search);
 const season=params.get("season")||"1";
+
+/* 第2弾だけ専用テーマを適用 */
+document.body.classList.toggle("season-two",season==="2");
+
 const storageKey=`aikatsu-encore-season-${season}`;
 const purchaseStorageKey=`aikatsu-encore-purchases-${season}`;
 const salesStorageKey=`aikatsu-encore-sales-${season}`;
