@@ -2683,3 +2683,266 @@ body:has(#seasonTitle).season-two .collection-progress-text {
   }
 }
 
+
+/* =========================================================
+   🌹 AIKATSU ENCORE HOME
+   BLACK × WINE RED × ROSE PINK × ANTIQUE GOLD
+   ========================================================= */
+
+body:has(.home) {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(112, 35, 79, 0.25),
+      transparent 48%
+    ),
+    linear-gradient(
+      160deg,
+      #21191f 0%,
+      #171216 52%,
+      #24151e 100%
+    );
+  color: #f8edf1;
+}
+
+/* ヘッダー */
+
+body:has(.home) .header {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 20px 30px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(197, 164, 106, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #21191f,
+      #4b1e32 55%,
+      #21151d
+    );
+  border-bottom: 1px solid rgba(197, 164, 106, 0.65);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+body:has(.home) .header::before {
+  content: "✦  ROSE  ✦  GOTHIC  ✦";
+  display: block;
+  margin-bottom: 13px;
+  color: #c5a46a;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+body:has(.home) .header::after {
+  content: "❀";
+  position: absolute;
+  right: 22px;
+  bottom: 12px;
+  color: #d85a87;
+  opacity: 0.25;
+  font-size: 38px;
+}
+
+body:has(.home) .header h1 {
+  color: #fff8fa;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 16px rgba(216, 90, 135, 0.25);
+}
+
+body:has(.home) .header p {
+  color: #d8a6b8;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* ホーム全体 */
+
+body:has(.home) .home {
+  width: min(100% - 30px, 560px);
+  margin: 0 auto;
+  padding: 26px 0 42px;
+}
+
+body:has(.home) .menu-section {
+  margin-bottom: 14px;
+}
+
+/* セクション見出し */
+
+body:has(.home) .section-title {
+  position: relative;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 17px;
+  border: 1px solid rgba(197, 164, 106, 0.58);
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      110deg,
+      #70243f,
+      #421d2e 65%,
+      #281820
+    );
+  color: #fff7f8;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.035),
+    0 5px 16px rgba(0,0,0,0.28);
+}
+
+body:has(.home) .section-title::before {
+  content: "✦";
+  margin-right: 9px;
+  color: #d8b978;
+}
+
+body:has(.home) #collectionArrow {
+  float: right;
+  color: #e2b6c6;
+  font-size: 12px;
+}
+
+/* コレクション一覧 */
+
+body:has(.home) .collection-list {
+  margin-top: 9px;
+  padding: 8px;
+  border: 1px solid rgba(197, 164, 106, 0.28);
+  background: rgba(12, 9, 12, 0.68);
+  box-shadow: inset 0 0 24px rgba(112, 35, 79, 0.12);
+}
+
+/* 弾ごとのリンク */
+
+body:has(.home) .season-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 49px;
+  margin-bottom: 7px;
+  padding: 11px 14px;
+  border: 1px solid rgba(197, 164, 106, 0.30);
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(75, 30, 50, 0.96),
+      rgba(34, 22, 29, 0.98)
+    );
+  color: #f8eaf0;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 0 12px rgba(216, 90, 135, 0.04);
+}
+
+body:has(.home) .season-link::before {
+  content: "✧";
+  margin-right: 9px;
+  color: #d8b978;
+  font-size: 12px;
+}
+
+body:has(.home) .season-link span:first-child {
+  flex: 1;
+}
+
+body:has(.home) .season-link span:last-child {
+  color: #e5b4c7;
+}
+
+body:has(.home) .season-link:active {
+  background: #70243f;
+  transform: scale(0.985);
+}
+
+/* プロモーションリンク */
+
+body:has(.home) .promotion-link {
+  border-color: rgba(197, 164, 106, 0.55);
+}
+
+/* その他のメニュー */
+
+body:has(.home) .menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 12px 17px;
+  border: 1px solid rgba(197, 164, 106, 0.42);
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      135deg,
+      #38202c,
+      #21171e 75%
+    );
+  color: #fff5f7;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.23);
+}
+
+body:has(.home) .menu-link strong {
+  display: block;
+  color: #fff5f7;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+}
+
+body:has(.home) .menu-link small {
+  display: block;
+  margin-top: 4px;
+  color: #c99aaa;
+  font-size: 10px;
+}
+
+body:has(.home) .menu-link > span:last-child {
+  color: #d8b978;
+  font-size: 23px;
+}
+
+body:has(.home) .menu-link:active {
+  transform: scale(0.985);
+  background: #54243a;
+}
+
+/* フッター */
+
+body:has(.home) footer p {
+  color: #b58b9b;
+  letter-spacing: 3px;
+}
+
+/* スマホ */
+
+@media (max-width: 480px) {
+  body:has(.home) .home {
+    width: min(100% - 24px, 560px);
+    padding-top: 22px;
+  }
+
+  body:has(.home) .header {
+    padding: 32px 16px 27px;
+  }
+
+  body:has(.home) .section-title {
+    min-height: 51px;
+    font-size: 13px;
+  }
+
+  body:has(.home) .menu-link {
+    min-height: 60px;
+  }
+}
