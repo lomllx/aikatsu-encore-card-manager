@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* ゴスマジック風・共通デザイン */
     .profile-summary,
     .collection-summary {
       position: relative;
@@ -53,14 +52,12 @@
       text-shadow: 0 0 12px rgba(191, 154, 255, 0.32);
     }
 
-    /* プロフィール横並びレイアウト */
     .profile-layout {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    /* プロフィール画像 */
     .profile-image-frame {
       position: relative;
       flex: 0 0 105px;
@@ -91,7 +88,6 @@
       border-radius: 9px;
     }
 
-    /* 画像横のプロフィール情報 */
     .profile-details {
       flex: 1;
       min-width: 0;
@@ -146,7 +142,6 @@
       border-color: rgba(214, 194, 255, 0.65);
     }
 
-    /* コレクション進捗 */
     .collection-summary-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -319,7 +314,6 @@
         </div>
       </div>
 
-      <!-- ③ 全カードに対するコレクション進捗 -->
       <div
         class="collection-summary-bar"
         id="registeredCardProgress"
@@ -560,8 +554,13 @@
     function createSeasonLinks(cards) {
       const normalCards = cards.filter(card => !isPromotion(card));
 
+      /* 第1弾・第2弾はカード登録前でも必ず表示する */
+      const registeredSeasons = normalCards.map(
+        card => String(card.season || "1")
+      );
+
       const seasons = [
-        ...new Set(normalCards.map(card => String(card.season || "1")))
+        ...new Set(["1", "2", ...registeredSeasons])
       ].sort((a, b) => Number(a) - Number(b));
 
       seasonLinks.innerHTML = "";
