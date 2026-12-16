@@ -2635,3 +2635,57 @@ body:has(#seasonTitle).season-two .collection-progress-bar {
     font-size: 18px;
   }
 }
+/* =========================================================
+   🌹 第2弾専用：コレクション情報パネル
+   ========================================================= */
+
+body:has(#seasonTitle).season-two .season-header {
+  background: linear-gradient(
+    145deg,
+    #30202a,
+    #21151e 65%,
+    #391c2a
+  );
+  border: 1px solid #956477;
+  border-radius: 16px;
+  padding: 20px 16px;
+  color: #f5e8ed;
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 18px rgba(130, 35, 65, 0.12);
+}
+
+/* タイトル */
+body:has(#seasonTitle).season-two #seasonTitle {
+  color: #f0c8d5;
+}
+
+/* コンプリート枚数 */
+body:has(#seasonTitle).season-two #collectionStatus {
+  color: #e8bdca;
+}
+
+/* 手元・獲得・売却・使用金額 */
+body:has(#seasonTitle).season-two .season-owned-value {
+  color: #f0dce3;
+}
+
+/* 未所持・交換可能の表示 */
+body:has(#seasonTitle).season-two .season-tab-summary {
+  color: #e7bdcc;
+}
+
+/* 未所持カード一覧リンク */
+body:has(#seasonTitle).season-two .missing-list-link a {
+  color: #e8bdca;
+}
+
+/* 進捗バーの背景 */
+body:has(#seasonTitle).season-two .collection-progress-track {
+  background: #59404b;
+}
+
+/* 進捗率 */
+body:has(#seasonTitle).season-two .collection-progress-text {
+  color: #e8bdca;
+}
